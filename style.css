@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Quiz Interface</title>
+<style>
+    body {
+        font-family: Arial, sans-serif;
+        background: #f5f7fb;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        height: 100vh;
+    }
+
+    .quiz-container {
+        width: 400px;
+        background: #fff;
+        padding: 20px;
+        border-radius: 12px;
+        box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+    }
+
+    .progress-bar {
+        height: 8px;
+        background: #e0e0e0;
+        border-radius: 10px;
+        overflow: hidden;
+        margin-bottom: 15px;
+    }
+
+    .progress {
+        height: 100%;
+        width: 40%;
+        background: linear-gradient(90deg, #4facfe, #00f2fe);
+        transition: width 0.5s ease;
+    }
+
+    .timer {
+        text-align: right;
+        font-weight: bold;
+        color: #555;
+        margin-bottom: 10px;
+    }
+
+    .question {
+        font-size: 18px;
+        margin-bottom: 15px;
+    }
+
+    .option {
+        display: block;
+        margin-bottom: 10px;
+        padding: 10px;
+        border-radius: 8px;
+        border: 2px solid #ddd;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        position: relative;
+    }
+
+    .option input {
+        display: none;
+    }
+
+    .option span {
+        margin-left: 10px;
+    }
+
+    /* Hover effect */
+    .option:hover {
+        border-color: #4facfe;
+    }
+
+    /* Correct */
+    .option input:checked.correct + span {
+        color: #2e7d32;
+    }
+
+    .option input:checked.correct ~ .option {
+        background: #e8f5e9;
+    }
+
+    .option.correct-selected {
+        background: #e8f5e9;
+        border-color: #2e7d32;
+        transition: background 0.5s ease;
+    }
+
+    /* Incorrect */
+    .option.incorrect-selected {
+        background: #fdecea;
+        border-color: #d32f2f;
+        transition: background 0.5s ease;
+    }
+
+    .feedback {
+        margin-top: 15px;
+        font-weight: bold;
+        opacity: 0;
+        transition: opacity 0.5s ease;
+    }
+
+    .correct-text {
+        color: #2e7d32;
+    }
+
+    .incorrect-text {
+        color: #d32f2f;
+    }
+
+    /* Toggle feedback visibility */
+    input:checked ~ .feedback {
+        opacity: 1;
+    }
+
+</style>
+</head>
+<body>
+
+<div class="quiz-container">
+    
+    <div class="progress-bar">
+        <div class="progress"></div>
+    </div>
+
+    <div class="timer">⏱️ 15s</div>
+
+    <div class="question">
+        What is the capital of France?
+    </div>
+
+    <label class="option">
+        <input type="radio" name="q1">
+        <span>Berlin</span>
+    </label>
+
+    <label class="option correct-selected">
+        <input type="radio" name="q1">
+        <span>Paris</span>
+    </label>
+
+    <label class="option">
+        <input type="radio" name="q1">
+        <span>Madrid</span>
+    </label>
+
+    <label class="option incorrect-selected">
+        <input type="radio" name="q1">
+        <span>Rome</span>
+    </label>
+
+    <div class="feedback correct-text">
+        ✔️ Correct answer!
+    </div>
+
+    <div class="feedback incorrect-text">
+        ✖️ Incorrect answer!
+    </div>
+
+</div>
+
+</body>
+</html>
